@@ -15,11 +15,10 @@
             <td>{{.Date.Format "2006-01-02 15h04"}}</td>
             <td>{{.Title}}</td>
             <td>{{index $data.NameByUserId .OrganiserId}}</td>
-            <td style="text-align: center;color: {{if .IsPaymentCompleted}}green{{else}}red{{end}};">{{centsToRandsStr (index $data.AmountDueInCByEventId .IdempotencyId)}}</td>
+            <td style="text-align: center;">{{centsToRandsStr (index $data.AmountDueInCByEventId .IdempotencyId)}}</td>
             {{if $data.UserCanEdit}}<td><a href="/events/{{.IdempotencyId}}">Edit</a></td>{{end}}
             <td><a href="/registers/{{.IdempotencyId}}">View Register</a></td>
         </tr>
     {{end}}
 </table>
-<div style="text-align: center; font-size: 0.8em;">* Amounts <b>Due (R)</b> - <span style="color: red;">Received by MCSA</span> / <span style="color: green;">Paid to KKNR</span></div>
 {{end}}

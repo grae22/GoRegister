@@ -40,7 +40,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		uuid.NewString(),
 		"Brad Inggs",
 		"+27824659740",
-		"CW79RZZN",
 		"",
 		map[string]int{
 			"adult": 1,
@@ -55,7 +54,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		uuid.NewString(),
 		"Warwick Hastie",
 		"+27761983282",
-		"BR27CXZN",
 		"G567241",
 		map[string]int{
 			"rhino": 1,
@@ -70,7 +68,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		uuid.NewString(),
 		"Rory Nielson",
 		"+27827874152",
-		"CB94MJZN",
 		"",
 		map[string]int{
 			"adult": 2,
@@ -86,7 +83,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		uuid.NewString(),
 		"Graeme Bruschi",
 		"+27723955929",
-		"CV96MYZN",
 		"G556769",
 		map[string]int{
 			"rhino": 1,
@@ -101,18 +97,15 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		uuid.NewString(),
 		"Donovan",
 		"+27721234567",
-		"AB12CDZN",
 		"",
 		map[string]int{
 			"adult": 2,
 		},
-		14000,
+		0,
 		true,
 		true,
 		date1)
 	r2.AddEntry(e)
-
-	r2.TogglePaymentComplete()
 
 	return &EventsService{
 			events: []*domain.EventRegister{r1, r2},
@@ -177,10 +170,6 @@ func (s *EventsService) UpdateEvent(newEvent dto.AddEventDto) error {
 		}
 	}
 
-	if e.IsPaymentCompleted != newEvent.IsPaymentCompleted {
-		e.TogglePaymentComplete()
-	}
-
 	// TODO: Persist.
 
 	return nil
@@ -202,7 +191,6 @@ func (s *EventsService) AddRegisterEntry(newEntry dto.AddRegisterEntry) error {
 		newEntry.IdempotencyId,
 		newEntry.Name,
 		newEntry.ContactNumber,
-		newEntry.VehicleRegistration,
 		newEntry.RhinoCard,
 		newEntry.EntrantCountByPaymentType,
 		newEntry.AmountDueInC,

@@ -14,7 +14,6 @@ type EventRegister struct {
 	PaymentOptionsById   map[string]PaymentOption
 	Entries              []*EventRegisterEntry
 	AreNewEntriesAllowed bool
-	IsPaymentCompleted   bool
 }
 
 func NewEventRegister(
@@ -59,7 +58,7 @@ func NewEventRegister(
 }
 
 func (r *EventRegister) AddEntry(entry *EventRegisterEntry) error {
-	if !r.AreNewEntriesAllowed || r.IsPaymentCompleted {
+	if !r.AreNewEntriesAllowed {
 		return errors.New("New entries not allowed")
 	}
 
@@ -79,19 +78,7 @@ func (r *EventRegister) BlockEntries() {
 }
 
 func (r *EventRegister) UnblockEntries() {
-	if r.IsPaymentCompleted {
-		return
-	}
-
 	r.AreNewEntriesAllowed = true
-}
-
-func (r *EventRegister) TogglePaymentComplete() {
-	r.IsPaymentCompleted = !r.IsPaymentCompleted
-
-	if r.IsPaymentCompleted {
-		r.AreNewEntriesAllowed = false
-	}
 }
 
 func (r *EventRegister) CalculateAmountDueInC(paymentOptions map[string]PaymentOption) int {

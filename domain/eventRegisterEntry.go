@@ -10,7 +10,6 @@ type EventRegisterEntry struct {
 	IdempotencyId               string
 	PersonName                  string
 	PersonContactNumber         string
-	VehicleRegistration         string
 	RhinoCard                   string
 	EntrantCountByPaymentTypeId map[string]int
 	AmountDueInC                int
@@ -23,7 +22,6 @@ func NewEventRegisterEntry(
 	idempotencyId string,
 	personName string,
 	personContactNumber string,
-	vehicleRegistration string,
 	rhinoCard string,
 	entrantCountByPaymentTypeId map[string]int,
 	amountDueInC int,
@@ -34,7 +32,6 @@ func NewEventRegisterEntry(
 
 	personName = strings.TrimSpace(personName)
 	personContactNumber = strings.TrimSpace(personContactNumber)
-	vehicleRegistration = strings.TrimSpace(vehicleRegistration)
 
 	if idempotencyId == "" {
 		return nil, errors.New("Invalid idempotency id")
@@ -60,7 +57,6 @@ func NewEventRegisterEntry(
 		IdempotencyId:               idempotencyId,
 		PersonName:                  personName,
 		PersonContactNumber:         personContactNumber,
-		VehicleRegistration:         vehicleRegistration,
 		RhinoCard:                   rhinoCard,
 		EntrantCountByPaymentTypeId: entrantCountByPaymentTypeId,
 		AmountDueInC:                amountDueInC,

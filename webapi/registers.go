@@ -62,7 +62,6 @@ func handleAddRegisterEntry(
 		EventId:                   r.FormValue("eventId"),
 		Name:                      r.FormValue("name"),
 		ContactNumber:             r.FormValue("contact"),
-		VehicleRegistration:       r.FormValue("vehicleReg"),
 		RhinoCard:                 r.FormValue("rhinoCard"),
 		EntrantCountByPaymentType: getEntrantCounts(r),
 		WasPaidToReserve:          r.FormValue("paidReserve") == "yes",

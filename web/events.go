@@ -148,16 +148,14 @@ func handleGetAllEvents(
 		data.NameByUserId[u.Id] = u.Name
 	}
 
-	paymentOptions := c.settingsService.GetPaymentOptions()
-
 	for _, e := range data.Events {
+		paymentOptions := e.PaymentOptionsById
+
 		dueInC := e.CalculateAmountDueInC(paymentOptions)
 
 		data.AmountDueInCByEventId[e.IdempotencyId] = dueInC
 
-		if !e.IsPaymentCompleted {
-			data.TotalOwedInC += dueInC
-		}
+		data.TotalOwedInC += dueInC
 	}
 
 	slices.SortFunc(
@@ -202,7 +200,6 @@ func handleGetOneEvent(
 		Title:                e.Title,
 		OrganiserId:          e.OrganiserId,
 		AreNewEntriesAllowed: e.AreNewEntriesAllowed,
-		IsPaymentCompleted:   e.IsPaymentCompleted,
 		Users:                c.usersService.GetUsers(),
 	}
 

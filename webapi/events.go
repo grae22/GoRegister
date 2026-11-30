@@ -69,7 +69,6 @@ func handleAddEvent(
 		Title:                r.FormValue("title"),
 		OrganiserId:          r.FormValue("organiserId"),
 		AreNewEntriesAllowed: r.FormValue("allowNewEntries") == "allowed",
-		IsPaymentCompleted:   r.FormValue("paymentCompleted") == "paid",
 	}
 
 	if !isUpdate {
