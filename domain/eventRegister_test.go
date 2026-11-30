@@ -164,7 +164,6 @@ func TestAddEntry_WhenDuplicateIdempotencyReceived_ThenEntryIsNotAdded(t *testin
 		idempotencyId,
 		"name",
 		"+27...",
-		"ND123",
 		"G...",
 		map[string]int{
 			"cash": 0,
@@ -204,7 +203,6 @@ func TestAddEntry_WhenNewEntriesNotAllowed_ThenEntryIsNotAdded(t *testing.T) {
 		idempotencyId,
 		"name",
 		"+27...",
-		"ND123",
 		"G...",
 		map[string]int{
 			"cash": 0,

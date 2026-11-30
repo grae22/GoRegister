@@ -10,7 +10,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 	const idempotencyId string = "123"
 	const personName string = "name"
 	const personContactNumber string = "+27123456789"
-	const vehicleRegistration string = "ND123"
 	const rhinoCard string = "G123"
 	const amountPaidInC int = 70
 	const isConditionsAccepted bool = true
@@ -24,7 +23,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		"",
 		personName,
 		personContactNumber,
-		vehicleRegistration,
 		rhinoCard,
 		entrantCountByType,
 		amountPaidInC,
@@ -36,7 +34,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		idempotencyId,
 		" ",
 		personContactNumber,
-		vehicleRegistration,
 		rhinoCard,
 		entrantCountByType,
 		amountPaidInC,
@@ -47,19 +44,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 	_, errContact := NewEventRegisterEntry(
 		idempotencyId,
 		personName,
-		" ",
-		vehicleRegistration,
-		rhinoCard,
-		entrantCountByType,
-		amountPaidInC,
-		true,
-		isConditionsAccepted,
-		time.Now())
-
-	_, errVehicleReg := NewEventRegisterEntry(
-		idempotencyId,
-		personName,
-		personContactNumber,
 		" ",
 		rhinoCard,
 		entrantCountByType,
@@ -72,7 +56,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		idempotencyId,
 		personName,
 		personContactNumber,
-		vehicleRegistration,
 		rhinoCard,
 		nil,
 		amountPaidInC,
@@ -84,7 +67,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		idempotencyId,
 		personName,
 		personContactNumber,
-		vehicleRegistration,
 		rhinoCard,
 		entrantCountByType,
 		-1,
@@ -96,7 +78,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		idempotencyId,
 		personName,
 		personContactNumber,
-		vehicleRegistration,
 		rhinoCard,
 		entrantCountByType,
 		amountPaidInC,
@@ -117,10 +98,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		t.Error("No error returned when person contact invalid")
 	}
 
-	if errVehicleReg != nil {
-		t.Error("Error returned when vehicle registration blank - this is allowed")
-	}
-
 	if errEntrants == nil {
 		t.Error("No error returned on nil entrants object")
 	}
@@ -139,7 +116,6 @@ func TestNewEventRegisterEntry_WhenParamsOk_ThenObjectReturned(t *testing.T) {
 	const idempotencyId string = "123"
 	const personName string = "name"
 	const personContactNumber string = "+27123456789"
-	const vehicleRegistration string = "ND123"
 	const rhinoCard string = "G123"
 	const amountPaidInC int = 70
 	const isConditionsAccepted bool = true
@@ -153,7 +129,6 @@ func TestNewEventRegisterEntry_WhenParamsOk_ThenObjectReturned(t *testing.T) {
 		idempotencyId,
 		personName,
 		personContactNumber,
-		vehicleRegistration,
 		rhinoCard,
 		entrantCountByType,
 		amountPaidInC,
