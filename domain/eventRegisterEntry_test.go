@@ -11,7 +11,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 	const personName string = "name"
 	const personContactNumber string = "+27123456789"
 	const rhinoCard string = "G123"
-	const amountPaidInC int = 70
 	const isConditionsAccepted bool = true
 
 	var entrantCountByType map[string]int = map[string]int{
@@ -25,7 +24,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
-		amountPaidInC,
 		true,
 		isConditionsAccepted,
 		time.Now())
@@ -36,7 +34,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
-		amountPaidInC,
 		true,
 		isConditionsAccepted,
 		time.Now())
@@ -47,7 +44,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		" ",
 		rhinoCard,
 		entrantCountByType,
-		amountPaidInC,
 		true,
 		isConditionsAccepted,
 		time.Now())
@@ -58,18 +54,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		personContactNumber,
 		rhinoCard,
 		nil,
-		amountPaidInC,
-		true,
-		isConditionsAccepted,
-		time.Now())
-
-	_, errPaid := NewEventRegisterEntry(
-		idempotencyId,
-		personName,
-		personContactNumber,
-		rhinoCard,
-		entrantCountByType,
-		-1,
 		true,
 		isConditionsAccepted,
 		time.Now())
@@ -80,7 +64,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
-		amountPaidInC,
 		true,
 		false,
 		time.Now())
@@ -102,10 +85,6 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		t.Error("No error returned on nil entrants object")
 	}
 
-	if errPaid == nil {
-		t.Error("No error returned when amount paid invalid")
-	}
-
 	if errConditions != nil {
 		t.Error("Error returned when conditions accepted false - this is allowed")
 	}
@@ -117,7 +96,6 @@ func TestNewEventRegisterEntry_WhenParamsOk_ThenObjectReturned(t *testing.T) {
 	const personName string = "name"
 	const personContactNumber string = "+27123456789"
 	const rhinoCard string = "G123"
-	const amountPaidInC int = 70
 	const isConditionsAccepted bool = true
 
 	var entrantCountByType map[string]int = map[string]int{
@@ -131,7 +109,6 @@ func TestNewEventRegisterEntry_WhenParamsOk_ThenObjectReturned(t *testing.T) {
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
-		amountPaidInC,
 		true,
 		isConditionsAccepted,
 		time.Now())

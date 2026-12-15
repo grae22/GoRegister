@@ -2,8 +2,6 @@ package webapi
 
 import (
 	"errors"
-	"fmt"
-	"goregister/domain"
 	"goregister/dto"
 	"goregister/services"
 	"net/http"
@@ -70,20 +68,6 @@ func handleAddRegisterEntry(
 
 	var err error
 
-	amountDueInC := 0
-
-	if !e.WasPaidToReserve {
-		amountDueInC, err = calculateAmountDueInC(
-			api.settings.GetPaymentOptions(),
-			e.EntrantCountByPaymentType)
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
-	}
-
-	e.AmountDueInC = amountDueInC
-
 	if !isUpdate {
 		err = api.events.AddRegisterEntry(e)
 	} else {
@@ -128,22 +112,4 @@ func getEntrantCounts(r *http.Request) map[string]int {
 	}
 
 	return countsByPaymentTypeId
-}
-
-func calculateAmountDueInC(
-	paymentOptionsById map[string]domain.PaymentOption,
-	entrantCountsByPaymentId map[string]int,
-) (int, error) {
-	totalInC := 0
-
-	for id, count := range entrantCountsByPaymentId {
-		opt, ok := paymentOptionsById[id]
-		if !ok {
-			return 0, fmt.Errorf("Unknown payment option id: %s", id)
-		}
-
-		totalInC += opt.ValueInC * count
-	}
-
-	return totalInC, nil
 }

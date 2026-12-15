@@ -26,7 +26,6 @@ type eventsPageData struct {
 	NameByUserId          map[string]string
 	UserCanAdd            bool
 	UserCanEdit           bool
-	TotalOwedInC          int
 }
 
 type eventDetailsPageData struct {
@@ -39,7 +38,6 @@ type eventDetailsPageData struct {
 	Users                []domain.User
 	OrganiserId          string
 	AreNewEntriesAllowed bool
-	IsPaymentCompleted   bool
 }
 
 func NewEventsController(
@@ -149,13 +147,14 @@ func handleGetAllEvents(
 	}
 
 	for _, e := range data.Events {
-		paymentOptions := e.PaymentOptionsById
+		dueInC, err := e.CalculateAmountDueInC()
 
-		dueInC := e.CalculateAmountDueInC(paymentOptions)
+		if err != nil {
+			// TODO: Better way to raise this error?
+			dueInC = -1
+		}
 
 		data.AmountDueInCByEventId[e.IdempotencyId] = dueInC
-
-		data.TotalOwedInC += dueInC
 	}
 
 	slices.SortFunc(

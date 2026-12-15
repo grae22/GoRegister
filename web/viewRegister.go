@@ -10,14 +10,15 @@ import (
 )
 
 type registerPageData struct {
-	Layout               Layout
-	Link                 string
-	Event                *domain.EventRegister
-	PaymentOptionsById   map[string]domain.PaymentOption
-	SortedPaymentOptions []domain.PaymentOption
-	NameByUserId         map[string]string
-	TotalDueInC          int
-	CanEdit              bool
+	Layout                     Layout
+	Link                       string
+	Event                      *domain.EventRegister
+	PaymentOptionsById         map[string]domain.PaymentOption
+	SortedPaymentOptions       []domain.PaymentOption
+	NameByUserId               map[string]string
+	DueInCByEntryIdempotencyId map[string]int
+	TotalDueInC                int
+	CanEdit                    bool
 }
 
 func (c *RegistersController) HandleRegister(w http.ResponseWriter, r *http.Request) {
@@ -43,13 +44,14 @@ func (c *RegistersController) HandleRegister(w http.ResponseWriter, r *http.Requ
 	allPaymentOptions := c.settingsService.GetPaymentOptions()
 
 	data := registerPageData{
-		Layout:               NewLayout(true, *requestCtx),
-		Link:                 "https://" + r.Host + "/registers/" + eventId,
-		Event:                event,
-		PaymentOptionsById:   map[string]domain.PaymentOption{},
-		SortedPaymentOptions: []domain.PaymentOption{},
-		NameByUserId:         map[string]string{},
-		CanEdit:              requestCtx.User.HasPermission(domain.PermissionManageEvents),
+		Layout:                     NewLayout(true, *requestCtx),
+		Link:                       "https://" + r.Host + "/registers/" + eventId,
+		Event:                      event,
+		PaymentOptionsById:         map[string]domain.PaymentOption{},
+		SortedPaymentOptions:       []domain.PaymentOption{},
+		NameByUserId:               map[string]string{},
+		DueInCByEntryIdempotencyId: map[string]int{},
+		CanEdit:                    requestCtx.User.HasPermission(domain.PermissionManageEvents),
 	}
 
 	users := c.usersService.GetUsers()
@@ -58,7 +60,11 @@ func (c *RegistersController) HandleRegister(w http.ResponseWriter, r *http.Requ
 	}
 
 	for _, e := range event.Entries {
-		for t := range e.EntrantCountByPaymentTypeId {
+		var totalC int
+
+		for t, cnt := range e.EntrantCountByPaymentTypeId {
+			totalC += cnt * allPaymentOptions[t].ValueInC
+
 			if _, ok := data.PaymentOptionsById[t]; ok {
 				continue
 			}
@@ -67,8 +73,15 @@ func (c *RegistersController) HandleRegister(w http.ResponseWriter, r *http.Requ
 			data.SortedPaymentOptions = append(data.SortedPaymentOptions, allPaymentOptions[t])
 		}
 
-		data.TotalDueInC += e.AmountDueInC
+		data.DueInCByEntryIdempotencyId[e.IdempotencyId] = totalC
 	}
+
+	totalDueInC, err := event.CalculateAmountDueInC()
+	if err != nil {
+		// TODO: Better way to show this error?
+		totalDueInC = -1
+	}
+	data.TotalDueInC = totalDueInC
 
 	slices.SortFunc(
 		data.SortedPaymentOptions,

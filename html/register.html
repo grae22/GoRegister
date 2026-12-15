@@ -34,7 +34,8 @@
                 {{if $e.WasPaidToReserve}}{{$hasPaidToReserveEntries = true}}{{end}}
                 <td style="text-align: center;{{if $e.WasPaidToReserve}} color: rgb(0,128,255);{{end}}">{{with (index $e.EntrantCountByPaymentTypeId $o.Id)}}{{.}}{{if $e.WasPaidToReserve}}*{{end}}{{else}}-{{end}}</td>
             {{end}}
-            <td style="text-align: center;{{if $e.WasPaidToReserve}} color: rgb(0,128,255);{{end}}">{{centsToRandsStr $e.AmountDueInC}}{{if $e.WasPaidToReserve}}*{{end}}</td>
+            {{$lineTotalC := index $data.DueInCByEntryIdempotencyId $e.IdempotencyId}}
+            <td style="text-align: center;{{if $e.WasPaidToReserve}} color: rgb(0,128,255);{{end}}">{{centsToRandsStr $lineTotalC}}{{if $e.WasPaidToReserve}}*{{end}}</td>
         </tr>
     {{end}}
 </table>

@@ -12,7 +12,6 @@ type EventRegisterEntry struct {
 	PersonContactNumber         string
 	RhinoCard                   string
 	EntrantCountByPaymentTypeId map[string]int
-	AmountDueInC                int
 	WasPaidToReserve            bool
 	IsConditionsAccepted        bool
 	Timestamp                   time.Time
@@ -24,7 +23,6 @@ func NewEventRegisterEntry(
 	personContactNumber string,
 	rhinoCard string,
 	entrantCountByPaymentTypeId map[string]int,
-	amountDueInC int,
 	wasPaidToReserve bool,
 	isConditionsAccepted bool,
 	timestamp time.Time,
@@ -49,21 +47,31 @@ func NewEventRegisterEntry(
 		return nil, errors.New("No entrant count data")
 	}
 
-	if amountDueInC < 0 {
-		return nil, errors.New("Negative amount paid")
-	}
-
 	e := EventRegisterEntry{
 		IdempotencyId:               idempotencyId,
 		PersonName:                  personName,
 		PersonContactNumber:         personContactNumber,
 		RhinoCard:                   rhinoCard,
 		EntrantCountByPaymentTypeId: entrantCountByPaymentTypeId,
-		AmountDueInC:                amountDueInC,
 		WasPaidToReserve:            wasPaidToReserve,
 		IsConditionsAccepted:        isConditionsAccepted,
 		Timestamp:                   timestamp,
 	}
 
 	return &e, nil
+}
+
+func (e *EventRegisterEntry) CalculateAmountDueInC(paymentOptionsById map[string]PaymentOption) (int, error) {
+	totalInC := 0
+
+	for id, count := range e.EntrantCountByPaymentTypeId {
+		opt, ok := paymentOptionsById[id]
+		if !ok {
+			return 0, errors.New("Invalid payment option id")
+		}
+
+		totalInC += opt.ValueInC * count
+	}
+
+	return totalInC, nil
 }

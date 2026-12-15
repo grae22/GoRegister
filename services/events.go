@@ -44,7 +44,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		map[string]int{
 			"adult": 1,
 		},
-		7000,
 		false,
 		true,
 		date1)
@@ -58,7 +57,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		map[string]int{
 			"rhino": 1,
 		},
-		0,
 		false,
 		true,
 		date1)
@@ -73,7 +71,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 			"adult": 2,
 			"child": 1,
 		},
-		17500,
 		false,
 		true,
 		date1)
@@ -87,7 +84,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		map[string]int{
 			"rhino": 1,
 		},
-		0,
 		false,
 		true,
 		date1)
@@ -101,7 +97,6 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		map[string]int{
 			"adult": 2,
 		},
-		0,
 		true,
 		true,
 		date1)
@@ -193,7 +188,6 @@ func (s *EventsService) AddRegisterEntry(newEntry dto.AddRegisterEntry) error {
 		newEntry.ContactNumber,
 		newEntry.RhinoCard,
 		newEntry.EntrantCountByPaymentType,
-		newEntry.AmountDueInC,
 		newEntry.WasPaidToReserve,
 		newEntry.IsConditionsAccepted,
 		time.Now())

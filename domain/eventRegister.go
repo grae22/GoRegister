@@ -37,7 +37,7 @@ func NewEventRegister(
 	}
 
 	if organiserId == "" {
-		return nil, errors.New("Invalid title")
+		return nil, errors.New("Invalid organiser")
 	}
 
 	if len(paymentOptionsById) == 0 {
@@ -81,12 +81,18 @@ func (r *EventRegister) UnblockEntries() {
 	r.AreNewEntriesAllowed = true
 }
 
-func (r *EventRegister) CalculateAmountDueInC(paymentOptions map[string]PaymentOption) int {
+func (r *EventRegister) CalculateAmountDueInC() (int, error) {
 	totalInC := 0
 
 	for _, e := range r.Entries {
-		totalInC += e.AmountDueInC
+		amountInC, err := e.CalculateAmountDueInC(r.PaymentOptionsById)
+
+		if err != nil {
+			return 0, nil
+		}
+
+		totalInC += amountInC
 	}
 
-	return totalInC
+	return totalInC, nil
 }

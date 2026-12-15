@@ -17,8 +17,6 @@
     </select><br />
     <label>Allow guests to sign register</label>
     <input type="checkbox" name="allowNewEntries" value="allowed" {{if .AreNewEntriesAllowed}}checked{{end}}><br />
-    <label>Payment made to KKNR</label>
-    <input type="checkbox" name="paymentCompleted" value="paid" {{if .IsPaymentCompleted}}checked{{end}}><br /><br />
     <button type="submit">Submit</button>
     <button onclick="history.back()">Cancel</button>
 </form>
