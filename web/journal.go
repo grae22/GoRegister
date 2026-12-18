@@ -1,11 +1,13 @@
 package web
 
 import (
+	"fmt"
 	"goregister/domain"
 	"goregister/services"
 	"goregister/utils"
 	"html/template"
 	"net/http"
+	"slices"
 	"time"
 )
 
@@ -16,6 +18,7 @@ type JournalController struct {
 }
 
 type journalEntry struct {
+	Id             string
 	Date           time.Time
 	Title          string
 	Username       string
@@ -27,7 +30,7 @@ type journalEntry struct {
 type journalPageData struct {
 	Layout  Layout
 	Users   []domain.User
-	Entries []journalEntry
+	Entries []*journalEntry
 }
 
 func NewJournalController(
@@ -72,7 +75,7 @@ func (c *JournalController) HandleJournal(w http.ResponseWriter, r *http.Request
 
 	c.populateForDateRange(
 		&data,
-		time.Now().AddDate(0, -12, 0),
+		time.Now().AddDate(0, -6, 0),
 		time.Now())
 
 	tmpl.ExecuteTemplate(w, "layout", data)
@@ -83,8 +86,10 @@ func (c *JournalController) populateForDateRange(
 	start time.Time,
 	end time.Time,
 ) {
-	pageData.Entries = []journalEntry{}
+	pageData.Entries = []*journalEntry{}
+	amountById := map[string]int{}
 
+	// Events.
 	events := c.events.GetEventsForDateRange(start, end)
 
 	// TODO: This needs to come from the service to be correct.
@@ -107,13 +112,63 @@ func (c *JournalController) populateForDateRange(
 		balanceC += amountC
 
 		je := journalEntry{
-			Date:      e.Date,
-			Title:     e.Title,
-			Username:  username,
-			ReceivedC: utils.CentsToRandsStr(amountC),
-			BalanceC:  utils.CentsToRandsStr(balanceC),
+			Id:             e.IdempotencyId,
+			Date:           e.Date,
+			Title:          e.Title,
+			Username:       username,
+			ReceivedC:      utils.CentsToRandsStr(amountC),
+			PaidToReserveC: "-",
+			BalanceC:       utils.CentsToRandsStr(balanceC),
 		}
 
-		pageData.Entries = append(pageData.Entries, je)
+		pageData.Entries = append(pageData.Entries, &je)
+
+		amountById[je.Id] = amountC
+	}
+
+	// Payments.
+	payments, err := c.payments.GetPayments(start, end)
+	if err != nil {
+		// TODO: error handling.
+		return
+	}
+
+	for _, p := range payments {
+		var username string
+		if user, ok := c.users.GetUserById(p.UserId); !ok {
+			username = "UNKNOWN"
+		} else {
+			username = user.Name
+		}
+
+		balanceC -= p.AmountInC
+
+		je := journalEntry{
+			Id:             p.IdempotencyId,
+			Date:           p.Date,
+			Title:          fmt.Sprintf("Payment to KKNR ref: %s", p.Reference),
+			Username:       username,
+			ReceivedC:      "-",
+			PaidToReserveC: utils.CentsToRandsStr(p.AmountInC),
+			BalanceC:       utils.CentsToRandsStr(balanceC),
+		}
+
+		pageData.Entries = append(pageData.Entries, &je)
+
+		amountById[je.Id] = -p.AmountInC
+	}
+
+	// Sort by date.
+	slices.SortFunc(
+		pageData.Entries,
+		func(a *journalEntry, b *journalEntry) int {
+			return a.Date.Compare(b.Date)
+		})
+
+	balanceC = 0
+
+	for _, e := range pageData.Entries {
+		balanceC += amountById[e.Id]
+		e.BalanceC = utils.CentsToRandsStr(balanceC)
 	}
 }

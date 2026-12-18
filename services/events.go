@@ -19,8 +19,8 @@ func NewEventsService(settings *SettingsService) (*EventsService, error) {
 		return nil, errors.New("Nil settings service")
 	}
 
-	date1, _ := time.Parse("2006-01-02 15:04", "2026-07-11 08:00")
-	date2, _ := time.Parse("2006-01-02 15:04", "2026-06-13 08:00")
+	date1, _ := time.Parse("2006-01-02 15:04", "2026-10-11 08:00")
+	date2, _ := time.Parse("2006-01-02 15:04", "2026-11-13 08:00")
 
 	r1, _ := domain.NewEventRegister(
 		uuid.New().String(),
