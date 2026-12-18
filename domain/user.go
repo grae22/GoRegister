@@ -13,6 +13,7 @@ const (
 	PermissionViewAllEvents
 	PermissionManageEvents
 	PermissionDeleteRegisterEntry
+	PermissionViewJournal
 )
 
 const guestId string = "guest"

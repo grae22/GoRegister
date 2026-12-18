@@ -62,6 +62,21 @@ func main() {
 		return
 	}
 
+	paymentsService, err := services.NewPaymentsService()
+	if err != nil {
+		log.Fatalf("Failed to create payments service: %v", err)
+		return
+	}
+
+	journalController, err := web.NewJournalController(
+		eventsService,
+		paymentsService,
+		usersService)
+	if err != nil {
+		log.Fatalf("Failed to create journal controller: %v", err)
+		return
+	}
+
 	http.HandleFunc("/login", usersController.HandleLoginPage)
 	http.HandleFunc("/api/usersession", userSessionApi.Handle)
 
@@ -72,6 +87,8 @@ func main() {
 	http.HandleFunc("/registers/", registersController.HandleRegister)
 	http.HandleFunc("/addRegisterEntry", registersController.HandleAddRegisterEntry)
 	http.HandleFunc("/api/registers", registersApi.Handle)
+
+	http.HandleFunc("/journal", journalController.HandleJournal)
 
 	http.ListenAndServe(":"+os.Getenv("PORT"), nil)
 }

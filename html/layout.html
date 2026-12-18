@@ -14,6 +14,7 @@
         <tr>
             <td>
                 {{if .Layout.ShowAllEventsLink}}<a href="/events">All Events</a>{{end}}
+                {{if .Layout.ShowJournalLink}} | <a href="/journal">Journal</a>{{end}}
             </td>
             <td style="text-align: right;">
                 Logged in as <span style="color:green;">{{.Layout.CurrentUser.Name}}</span> 

@@ -63,7 +63,7 @@ func handleAddEvent(
 		return
 	}
 
-	e := dto.AddEventDto{
+	e := dto.AddEvent{
 		IdempotencyId:        r.FormValue("idempotencyId"),
 		Date:                 date,
 		Title:                r.FormValue("title"),

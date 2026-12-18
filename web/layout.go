@@ -8,6 +8,7 @@ import (
 type Layout struct {
 	HasTopBar         bool
 	ShowAllEventsLink bool
+	ShowJournalLink   bool
 	CurrentUser       domain.User
 }
 
@@ -18,6 +19,7 @@ func NewLayout(
 	return Layout{
 		HasTopBar:         hasTopBar,
 		ShowAllEventsLink: ctx.User.HasPermission(domain.PermissionViewAllEvents),
+		ShowJournalLink:   ctx.User.HasPermission(domain.PermissionViewJournal),
 		CurrentUser:       ctx.User,
 	}
 }

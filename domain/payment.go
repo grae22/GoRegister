@@ -2,6 +2,7 @@ package domain
 
 import (
 	"errors"
+	"goregister/dto"
 	"time"
 )
 
@@ -15,35 +16,31 @@ type Payment struct {
 }
 
 func NewPayment(
-	idempotencyId string,
-	userId string,
-	date time.Time,
-	amountInC int,
-	reference string,
+	dto dto.Payment,
 ) (*Payment, error) {
 
-	if idempotencyId == "" {
+	if dto.IdempotencyId == "" {
 		return nil, errors.New("Invalid idempotency id")
 	}
 
-	if userId == "" {
+	if dto.UserId == "" {
 		return nil, errors.New("Invalid user")
 	}
 
-	if amountInC <= 0 {
+	if dto.AmountInC <= 0 {
 		return nil, errors.New("Invalid amount")
 	}
 
-	if reference == "" {
+	if dto.Reference == "" {
 		return nil, errors.New("Invalid reference")
 	}
 
 	return &Payment{
-			IdempotencyId: idempotencyId,
-			UserId:        userId,
-			Date:          date,
-			AmountInC:     amountInC,
-			Reference:     reference,
+			IdempotencyId: dto.IdempotencyId,
+			UserId:        dto.UserId,
+			Date:          dto.Date,
+			AmountInC:     dto.AmountInC,
+			Reference:     dto.Reference,
 			Timestamp:     time.Now(),
 		},
 		nil

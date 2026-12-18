@@ -13,9 +13,12 @@ func (s *UsersService) GetUsers() []domain.User {
 	admin := domain.PermissionLogin |
 		domain.PermissionViewAllEvents |
 		domain.PermissionManageEvents |
-		domain.PermissionDeleteRegisterEntry
+		domain.PermissionDeleteRegisterEntry |
+		domain.PermissionViewJournal
 
-	viewer := domain.PermissionLogin | domain.PermissionViewAllEvents
+	viewer := domain.PermissionLogin |
+		domain.PermissionViewAllEvents |
+		domain.PermissionViewJournal
 
 	u1, _ := domain.NewUser("graemeb", "Graeme Bruschi", "666", admin)
 	u2, _ := domain.NewUser("geraldc", "Gerald Camp", "666", admin)

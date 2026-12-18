@@ -1,0 +1,22 @@
+{{define "content"}}
+{{$data := .}}
+<h1>Journal</h1>
+<table width="100%" style="padding-right:4px;">
+    <th>Date & Time</th>
+    <th>Title</th>
+    <th>Organiser</th>
+    <th style="text-align: center;">Received by MCSA (R)</th>
+    <th style="text-align: center;">Paid to KKNR (R)</th>
+    <th style="text-align: center;">Balance (R)</th>
+    {{range .Entries}}
+        <tr>
+            <td>{{.Date.Format "2006-01-02 15h04"}}</td>
+            <td>{{.Title}}</td>
+            <td>{{.Username}}</td>
+            <td style="text-align: center;">{{.ReceivedC}}</td>
+            <td>-</td>
+            <td style="text-align: center;">{{.BalanceC}}</td>
+        </tr>
+    {{end}}
+</table>
+{{end}}

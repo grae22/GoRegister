@@ -2,7 +2,7 @@ package dto
 
 import "time"
 
-type AddEventDto struct {
+type AddEvent struct {
 	IdempotencyId        string
 	Date                 time.Time
 	Title                string

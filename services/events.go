@@ -112,6 +112,23 @@ func (s *EventsService) GetEvents() []*domain.EventRegister {
 	return s.events
 }
 
+func (s *EventsService) GetEventsForDateRange(
+	start time.Time,
+	end time.Time,
+) []*domain.EventRegister {
+	events := []*domain.EventRegister{}
+
+	for _, e := range s.events {
+		if e.Date.Before(start) || e.Date.After(end) {
+			continue
+		}
+
+		events = append(events, e)
+	}
+
+	return events
+}
+
 func (s *EventsService) GetEvent(id string) *domain.EventRegister {
 	for _, e := range s.GetEvents() {
 		if e.IdempotencyId == id {
@@ -122,7 +139,7 @@ func (s *EventsService) GetEvent(id string) *domain.EventRegister {
 	return nil
 }
 
-func (s *EventsService) AddEvent(newEvent dto.AddEventDto) (*domain.EventRegister, error) {
+func (s *EventsService) AddEvent(newEvent dto.AddEvent) (*domain.EventRegister, error) {
 	for _, e := range s.GetEvents() {
 		if e.IdempotencyId == newEvent.IdempotencyId {
 			return e, nil
@@ -147,7 +164,7 @@ func (s *EventsService) AddEvent(newEvent dto.AddEventDto) (*domain.EventRegiste
 	return e, nil
 }
 
-func (s *EventsService) UpdateEvent(newEvent dto.AddEventDto) error {
+func (s *EventsService) UpdateEvent(newEvent dto.AddEvent) error {
 	e := s.GetEvent(newEvent.IdempotencyId)
 	if e == nil {
 		return errors.New("Event not found")
