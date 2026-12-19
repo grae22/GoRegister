@@ -28,9 +28,10 @@ type journalEntry struct {
 }
 
 type journalPageData struct {
-	Layout  Layout
-	Users   []domain.User
-	Entries []*journalEntry
+	Layout          Layout
+	Users           []domain.User
+	Entries         []*journalEntry
+	ShowPaymentLink bool
 }
 
 func NewJournalController(
@@ -69,8 +70,9 @@ func (c *JournalController) HandleJournal(w http.ResponseWriter, r *http.Request
 			ParseFiles("html/layout.html", "html/journal.html"))
 
 	data := journalPageData{
-		Layout: NewLayout(true, *requestCtx),
-		Users:  c.users.GetUsers(),
+		Layout:          NewLayout(true, *requestCtx),
+		Users:           c.users.GetUsers(),
+		ShowPaymentLink: requestCtx.User.HasPermission(domain.PermissionMakePayment),
 	}
 
 	c.populateForDateRange(
@@ -92,9 +94,6 @@ func (c *JournalController) populateForDateRange(
 	// Events.
 	events := c.events.GetEventsForDateRange(start, end)
 
-	// TODO: This needs to come from the service to be correct.
-	balanceC := 0
-
 	for _, e := range events {
 		var username string
 		if user, ok := c.users.GetUserById(e.OrganiserId); !ok {
@@ -109,8 +108,6 @@ func (c *JournalController) populateForDateRange(
 			amountC = -9999
 		}
 
-		balanceC += amountC
-
 		je := journalEntry{
 			Id:             e.IdempotencyId,
 			Date:           e.Date,
@@ -118,7 +115,6 @@ func (c *JournalController) populateForDateRange(
 			Username:       username,
 			ReceivedC:      utils.CentsToRandsStr(amountC),
 			PaidToReserveC: "-",
-			BalanceC:       utils.CentsToRandsStr(balanceC),
 		}
 
 		pageData.Entries = append(pageData.Entries, &je)
@@ -141,8 +137,6 @@ func (c *JournalController) populateForDateRange(
 			username = user.Name
 		}
 
-		balanceC -= p.AmountInC
-
 		je := journalEntry{
 			Id:             p.IdempotencyId,
 			Date:           p.Date,
@@ -150,7 +144,6 @@ func (c *JournalController) populateForDateRange(
 			Username:       username,
 			ReceivedC:      "-",
 			PaidToReserveC: utils.CentsToRandsStr(p.AmountInC),
-			BalanceC:       utils.CentsToRandsStr(balanceC),
 		}
 
 		pageData.Entries = append(pageData.Entries, &je)
@@ -165,7 +158,8 @@ func (c *JournalController) populateForDateRange(
 			return a.Date.Compare(b.Date)
 		})
 
-	balanceC = 0
+	// TODO: This needs to come from the service to be correct opening balance.
+	balanceC := 0
 
 	for _, e := range pageData.Entries {
 		balanceC += amountById[e.Id]

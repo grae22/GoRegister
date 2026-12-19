@@ -14,6 +14,7 @@ const (
 	PermissionManageEvents
 	PermissionDeleteRegisterEntry
 	PermissionViewJournal
+	PermissionMakePayment
 )
 
 const guestId string = "guest"

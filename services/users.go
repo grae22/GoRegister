@@ -14,7 +14,8 @@ func (s *UsersService) GetUsers() []domain.User {
 		domain.PermissionViewAllEvents |
 		domain.PermissionManageEvents |
 		domain.PermissionDeleteRegisterEntry |
-		domain.PermissionViewJournal
+		domain.PermissionViewJournal |
+		domain.PermissionMakePayment
 
 	viewer := domain.PermissionLogin |
 		domain.PermissionViewAllEvents |

@@ -68,6 +68,14 @@ func main() {
 		return
 	}
 
+	paymentsController, err := web.NewPaymentsController(
+		paymentsService,
+		usersService)
+	if err != nil {
+		log.Fatalf("Failed to create payments controller: %v", err)
+		return
+	}
+
 	journalController, err := web.NewJournalController(
 		eventsService,
 		paymentsService,
@@ -89,6 +97,8 @@ func main() {
 	http.HandleFunc("/api/registers", registersApi.Handle)
 
 	http.HandleFunc("/journal", journalController.HandleJournal)
+
+	http.HandleFunc("/payment", paymentsController.HandlePayment)
 
 	http.ListenAndServe(":"+os.Getenv("PORT"), nil)
 }

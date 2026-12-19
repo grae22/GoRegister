@@ -1,6 +1,7 @@
 {{define "content"}}
 {{$data := .}}
 <h1>Journal</h1>
+{{if .ShowPaymentLink}}<p style="text-align: left; font-size: 1.1em;"><a href="/payment">Add Payment</a></p>{{end}}
 <table width="100%" style="padding-right:4px;">
     <th>Date & Time</th>
     <th>Title</th>
