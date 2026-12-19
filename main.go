@@ -76,6 +76,14 @@ func main() {
 		return
 	}
 
+	paymentsApi, err := webapi.NewPaymentsApi(
+		paymentsService,
+		usersService)
+	if err != nil {
+		log.Fatalf("Failed to create payments api: %v", err)
+		return
+	}
+
 	journalController, err := web.NewJournalController(
 		eventsService,
 		paymentsService,
@@ -98,7 +106,8 @@ func main() {
 
 	http.HandleFunc("/journal", journalController.HandleJournal)
 
-	http.HandleFunc("/payment", paymentsController.HandlePayment)
+	http.HandleFunc("/addPayment", paymentsController.HandlePayment)
+	http.HandleFunc("/api/payments", paymentsApi.HandlePayment)
 
 	http.ListenAndServe(":"+os.Getenv("PORT"), nil)
 }

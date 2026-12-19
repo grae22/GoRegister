@@ -1,6 +1,8 @@
 {{define "content"}}
 <h1>Payment</h1>
-<form action="/api/payment" method="POST">
+<form action="/api/payments" method="POST">
+    <input type="hidden" value="{{.IdempotencyId}}" name="idempotencyId">
+    <input type="hidden" value="{{.UserId}}" name="userId">
     <label>Username</label>
     <input type="text" name="username" readonly value="{{.Username}}"><br />
     <label>Date</label>

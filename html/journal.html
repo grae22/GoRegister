@@ -1,7 +1,7 @@
 {{define "content"}}
 {{$data := .}}
 <h1>Journal</h1>
-{{if .ShowPaymentLink}}<p style="text-align: left; font-size: 1.1em;"><a href="/payment">Add Payment</a></p>{{end}}
+{{if .ShowPaymentLink}}<p style="text-align: left; font-size: 1.1em;"><a href="/addPayment">Add Payment</a></p>{{end}}
 <table width="100%" style="padding-right:4px;">
     <th>Date & Time</th>
     <th>Title</th>
@@ -15,7 +15,7 @@
             <td>{{.Title}}</td>
             <td>{{.Username}}</td>
             <td style="text-align: center;">{{.ReceivedC}}</td>
-            <td style="text-align: center;">-</td>
+            <td style="text-align: center;">{{.PaidToReserveC}}</td>
             <td style="text-align: center;">{{.BalanceC}}</td>
         </tr>
     {{end}}

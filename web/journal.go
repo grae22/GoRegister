@@ -140,7 +140,7 @@ func (c *JournalController) populateForDateRange(
 		je := journalEntry{
 			Id:             p.IdempotencyId,
 			Date:           p.Date,
-			Title:          fmt.Sprintf("Payment to KKNR ref: %s", p.Reference),
+			Title:          fmt.Sprintf("(Payment to KKNR) Ref: %s", p.Reference),
 			Username:       username,
 			ReceivedC:      "-",
 			PaidToReserveC: utils.CentsToRandsStr(p.AmountInC),
