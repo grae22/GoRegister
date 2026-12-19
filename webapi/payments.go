@@ -1,6 +1,7 @@
 package webapi
 
 import (
+	"fmt"
 	"goregister/dto"
 	"goregister/services"
 	"net/http"
@@ -34,15 +35,17 @@ func (a *Payments) HandlePayment(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	date, err := time.Parse("2006-01-02", r.FormValue("date"))
+	dateStr := r.FormValue("date")
+	date, err := time.Parse("2006-01-02", dateStr)
 	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "ERROR: Invalid date provided: \"%s\" (%s)", dateStr, err)
 		return
 	}
 
-	amountC, err := strconv.Atoi(r.FormValue("amount"))
+	amountStr := r.FormValue("amount")
+	amountC, err := strconv.Atoi(amountStr)
 	if err != nil {
-		w.WriteHeader(http.StatusBadRequest)
+		fmt.Fprintf(w, "ERROR: Invalid amount provided: \"%s\" (%s)", amountStr, err)
 		return
 	}
 	amountC *= 100
@@ -57,7 +60,7 @@ func (a *Payments) HandlePayment(w http.ResponseWriter, r *http.Request) {
 		})
 
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
+		fmt.Fprintf(w, "ERROR: Failed to add payment: %s", err)
 		return
 	}
 
