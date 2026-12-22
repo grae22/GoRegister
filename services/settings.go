@@ -37,7 +37,7 @@ func (s *SettingsService) GetPaymentOptions() map[string]domain.PaymentOption {
 	child := domain.PaymentOption{
 		Id:                          "child",
 		Name:                        "(Cash) Child >3yrs",
-		ValueInC:                    3500,
+		ValueInC:                    4000,
 		DisplayValueInR:             "R40",
 		IsEnabledForNewTransactions: true,
 	}
@@ -45,7 +45,7 @@ func (s *SettingsService) GetPaymentOptions() map[string]domain.PaymentOption {
 	adult := domain.PaymentOption{
 		Id:                          "adult",
 		Name:                        "(Cash) Adult",
-		ValueInC:                    7000,
+		ValueInC:                    8000,
 		DisplayValueInR:             "R80",
 		IsEnabledForNewTransactions: true,
 	}
