@@ -170,6 +170,7 @@ func TestAddEntry_WhenDuplicateIdempotencyReceived_ThenEntryIsNotAdded(t *testin
 		},
 		true,
 		true,
+		true,
 		time.Now())
 
 	r.AddEntry(e)
@@ -206,6 +207,7 @@ func TestAddEntry_WhenNewEntriesNotAllowed_ThenEntryIsNotAdded(t *testing.T) {
 		map[string]int{
 			"cash": 0,
 		},
+		true,
 		true,
 		true,
 		time.Now())

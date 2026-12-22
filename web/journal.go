@@ -159,6 +159,7 @@ func (c *JournalController) populateForDateRange(
 		})
 
 	// TODO: This needs to come from the service to be correct opening balance.
+	//       Potentially store the closing balance (calc'd on payment) & work backwards.
 	balanceC := 0
 
 	for _, e := range pageData.Entries {

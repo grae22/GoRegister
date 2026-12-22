@@ -13,6 +13,7 @@ type EventRegisterEntry struct {
 	RhinoCard                   string
 	EntrantCountByPaymentTypeId map[string]int
 	WasPaidToReserve            bool
+	WasPermitIssued             bool
 	IsConditionsAccepted        bool
 	Timestamp                   time.Time
 }
@@ -24,6 +25,7 @@ func NewEventRegisterEntry(
 	rhinoCard string,
 	entrantCountByPaymentTypeId map[string]int,
 	wasPaidToReserve bool,
+	wasPermitIssued bool,
 	isConditionsAccepted bool,
 	timestamp time.Time,
 ) (*EventRegisterEntry, error) {
@@ -54,6 +56,7 @@ func NewEventRegisterEntry(
 		RhinoCard:                   rhinoCard,
 		EntrantCountByPaymentTypeId: entrantCountByPaymentTypeId,
 		WasPaidToReserve:            wasPaidToReserve,
+		WasPermitIssued:             wasPermitIssued,
 		IsConditionsAccepted:        isConditionsAccepted,
 		Timestamp:                   timestamp,
 	}

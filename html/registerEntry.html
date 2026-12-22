@@ -1,6 +1,5 @@
 {{define "content"}}
 <h1>Your details</h1>
-<h3 style="color:red;">DO NOT SIGN THIS REGISTER IF YOU HAVE A PERMIT AND SIGNED THE REGISTER AT THE MAIN ENTRANCE</h3>
 <form action="/api/registers" method="POST">
     <input type="hidden" value="{{.EventId}}" name="eventId">
     <input type="hidden" value="{{.IdempotencyId}}" name="idempotencyId">
@@ -15,31 +14,47 @@
     <div style="border-color: red; background-color: rgb(240,240,240); border-width: 2px; border-style: dashed; padding: 8px; display: inline-block;">
         {{range .PaymentOptions}}
             <label>{{.Name}} ({{.DisplayValueInR}})</label>
-            <input type="text" class="payment-method" name="payment_{{.Id}}"><br /> 
+            <div style="display: flex;">
+                <input type="button" id="dec-{{.Id}}" value="-">&nbsp;
+                <input type="text" readonly style="text-align: center;" class="payment-method" id="payment_{{.Id}}" name="payment_{{.Id}}">
+                &nbsp;<input type="button" id="inc-{{.Id}}" value="+">
+                <br />
+            </div>
         {{end}}
-        <label>I paid at the main entrance</label>
-        <input type="checkbox" name="paidReserve" value="yes">
     </div><br /><br />
-    <label>I do not have a permit and did not sign the register at the main entrance</label>
-    <input type="checkbox" id="mainEntrance" name="mainEntrance"><br /><br />
-    <label>I understand and accept the conditions</label>
+    <label>I paid at the main entrance</label>
+    <input type="checkbox" name="paidReserve" value="yes">
+    <label>I received a permit at the main entrance</label>
+    <input type="checkbox" name="permitIssued" value="yes">
+    <label>I understand that we participate at own risk</label>
     <input type="checkbox" id="conditions" name="conditions" value="yes"><br /><br />
     <button id="submit" type="submit" disabled="{{.Entry.IsConditionsAccepted}}">Submit</button>
     <button onclick="history.back()">Cancel</button>
 </form>
 <script langauge="javascript">
     // Disable submit if conditions not accepted.    
-    const mainEntrance = document.getElementById('mainEntrance');
     const conditions = document.getElementById('conditions');
     conditions.addEventListener('change', (e) => {
         const btn = document.getElementById('submit');
-        btn.disabled = !mainEntrance.checked || !conditions.checked
-    });
-    mainEntrance.addEventListener('change', (e) => {
-        const btn = document.getElementById('submit');
-        btn.disabled = !mainEntrance.checked || !conditions.checked
+        btn.disabled = !conditions.checked
     });
 
+    {{range .PaymentOptions}}
+        dec = document.getElementById('dec-{{.Id}}');
+        dec.addEventListener('click', (e) => {
+            const txt = document.getElementById('payment_{{.Id}}');
+            const n = Number(txt.value);
+            txt.value = n > 0 && Number.isFinite(n) ? n - 1 : 0;
+        });
+
+        inc = document.getElementById('inc-{{.Id}}');
+        inc.addEventListener('click', (e) => {
+            const txt = document.getElementById('payment_{{.Id}}');
+            const n = Number(txt.value);
+            txt.value = Number.isFinite(n) ? n + 1 : 1;
+        });
+    {{end}}
+    
     // At least one payment method must have input.
     const inputs = document.querySelectorAll('.payment-method');
 

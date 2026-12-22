@@ -63,6 +63,7 @@ func handleAddRegisterEntry(
 		RhinoCard:                 r.FormValue("rhinoCard"),
 		EntrantCountByPaymentType: getEntrantCounts(r),
 		WasPaidToReserve:          r.FormValue("paidReserve") == "yes",
+		WasPermitIssued:           r.FormValue("permitIssued") == "yes",
 		IsConditionsAccepted:      r.FormValue("conditions") == "yes",
 	}
 

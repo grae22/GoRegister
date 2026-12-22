@@ -25,6 +25,7 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		rhinoCard,
 		entrantCountByType,
 		true,
+		true,
 		isConditionsAccepted,
 		time.Now())
 
@@ -34,6 +35,7 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
+		true,
 		true,
 		isConditionsAccepted,
 		time.Now())
@@ -45,6 +47,7 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		rhinoCard,
 		entrantCountByType,
 		true,
+		true,
 		isConditionsAccepted,
 		time.Now())
 
@@ -55,6 +58,7 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		rhinoCard,
 		nil,
 		true,
+		true,
 		isConditionsAccepted,
 		time.Now())
 
@@ -64,6 +68,7 @@ func TestNewEventRegisterEntry_WhenRequiredFieldBlank_ThenErrorReturned(t *testi
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
+		true,
 		true,
 		false,
 		time.Now())
@@ -109,6 +114,7 @@ func TestNewEventRegisterEntry_WhenParamsOk_ThenObjectReturned(t *testing.T) {
 		personContactNumber,
 		rhinoCard,
 		entrantCountByType,
+		true,
 		true,
 		isConditionsAccepted,
 		time.Now())

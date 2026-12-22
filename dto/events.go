@@ -18,5 +18,6 @@ type AddRegisterEntry struct {
 	RhinoCard                 string
 	EntrantCountByPaymentType map[string]int
 	WasPaidToReserve          bool
+	WasPermitIssued           bool
 	IsConditionsAccepted      bool
 }
