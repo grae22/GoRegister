@@ -20,12 +20,13 @@ type EventsController struct {
 }
 
 type eventsPageData struct {
-	Layout                Layout
-	Events                []*domain.EventRegister
-	AmountDueInCByEventId map[string]int
-	NameByUserId          map[string]string
-	UserCanAdd            bool
-	UserCanEdit           bool
+	Layout                 Layout
+	Events                 []*domain.EventRegister
+	AmountDueInCByEventId  map[string]int
+	NameByUserId           map[string]string
+	AttendeeCountByEventId map[string]int
+	UserCanAdd             bool
+	UserCanEdit            bool
 }
 
 type eventDetailsPageData struct {
@@ -133,12 +134,13 @@ func handleGetAllEvents(
 	}
 
 	data := eventsPageData{
-		Layout:                NewLayout(true, ctx),
-		Events:                c.eventsService.GetEvents(),
-		AmountDueInCByEventId: map[string]int{},
-		NameByUserId:          map[string]string{},
-		UserCanAdd:            ctx.User.HasPermission(domain.PermissionManageEvents),
-		UserCanEdit:           ctx.User.HasPermission(domain.PermissionManageEvents),
+		Layout:                 NewLayout(true, ctx),
+		Events:                 c.eventsService.GetEvents(),
+		AmountDueInCByEventId:  map[string]int{},
+		NameByUserId:           map[string]string{},
+		AttendeeCountByEventId: map[string]int{},
+		UserCanAdd:             ctx.User.HasPermission(domain.PermissionManageEvents),
+		UserCanEdit:            ctx.User.HasPermission(domain.PermissionManageEvents),
 	}
 
 	users := c.usersService.GetUsers()
@@ -155,6 +157,16 @@ func handleGetAllEvents(
 		}
 
 		data.AmountDueInCByEventId[e.IdempotencyId] = dueInC
+
+		attendeeCount := 0
+
+		for _, x := range e.Entries {
+			for _, c := range x.EntrantCountByPaymentTypeId {
+				attendeeCount += c
+			}
+		}
+
+		data.AttendeeCountByEventId[e.IdempotencyId] = attendeeCount
 	}
 
 	slices.SortFunc(

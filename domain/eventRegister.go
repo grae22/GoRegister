@@ -91,6 +91,10 @@ func (r *EventRegister) CalculateAmountDueInC() (int, error) {
 			return 0, nil
 		}
 
+		if e.WasPaidToReserve {
+			continue
+		}
+
 		totalInC += amountInC
 	}
 

@@ -63,7 +63,9 @@ func (c *RegistersController) HandleRegister(w http.ResponseWriter, r *http.Requ
 		var totalC int
 
 		for t, cnt := range e.EntrantCountByPaymentTypeId {
-			totalC += cnt * allPaymentOptions[t].ValueInC
+			if !e.WasPaidToReserve {
+				totalC += cnt * allPaymentOptions[t].ValueInC
+			}
 
 			if _, ok := data.PaymentOptionsById[t]; ok {
 				continue
@@ -79,7 +81,7 @@ func (c *RegistersController) HandleRegister(w http.ResponseWriter, r *http.Requ
 	totalDueInC, err := event.CalculateAmountDueInC()
 	if err != nil {
 		// TODO: Better way to show this error?
-		totalDueInC = -1
+		totalDueInC = -999
 	}
 	data.TotalDueInC = totalDueInC
 
