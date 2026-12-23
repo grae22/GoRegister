@@ -51,9 +51,9 @@
         </tr>
     {{end}}
 </table>
+<div style="text-align: center; font-size: 1.1em;">Total due: <span style="font-weight: bold;">R {{centsToRandsStr $.TotalDueInC}}</span></div>
 {{if $hasPaidToReserveEntries}}<div style="text-align: right; font-size: 0.9em; color: rgb(0,128,255)">* Payment made at main entrance</span></div>{{end}}
 {{if $hasPermitIssueEntries}}<div style="text-align: right; font-size: 0.9em; color: rgb(255,0,0)"><b><sup>#</sup></b> No permit issued at main entrance</span></div>{{end}}
-<div style="text-align: center; font-size: 1.1em;">Total due: <span style="font-weight: bold;">R {{centsToRandsStr $.TotalDueInC}}</span></div>
 <script language="javascript">
     function copyLink() {
         linkElement = document.getElementById("link")
