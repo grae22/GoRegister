@@ -34,7 +34,6 @@ type eventDetailsPageData struct {
 	IdempotencyId        string
 	IsUpdate             bool
 	Date                 string
-	Time                 string
 	Title                string
 	Users                []domain.User
 	OrganiserId          string
@@ -207,7 +206,6 @@ func handleGetOneEvent(
 		IdempotencyId:        eventId,
 		IsUpdate:             true,
 		Date:                 e.Date.Format("2006-01-02"),
-		Time:                 e.Date.Format("15:04"),
 		Title:                e.Title,
 		OrganiserId:          e.OrganiserId,
 		AreNewEntriesAllowed: e.AreNewEntriesAllowed,

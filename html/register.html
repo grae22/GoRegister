@@ -5,7 +5,7 @@
 <p><a href="/events/{{.Event.IdempotencyId}}">Edit Event</a></p>
 {{end}}
 <p>
-    Date & Time: <b>{{.Event.Date.Format "2006-01-02 15h04"}}</b><br />
+    Date: <b>{{.Event.Date.Format "2006-01-02"}}</b><br />
     Organiser: <b>{{index .NameByUserId .Event.OrganiserId}}</b><br />
     {{if .Event.AreNewEntriesAllowed}}
     <br />

@@ -57,7 +57,7 @@ func handleAddEvent(
 
 	isUpdate := r.FormValue("isUpdate") == "true"
 
-	date, err := time.Parse("2006-01-02 15:04", r.FormValue("date")+" "+r.FormValue("time"))
+	date, err := time.Parse("2006-01-02", r.FormValue("date"))
 	if err != nil {
 		http.Error(w, "Invalid date", http.StatusBadRequest)
 		return
