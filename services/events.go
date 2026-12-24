@@ -169,7 +169,7 @@ func (s *EventsService) GetEvent(id string) *domain.EventRegister {
 	return nil
 }
 
-func (s *EventsService) AddEvent(newEvent dto.AddEvent) (*domain.EventRegister, error) {
+func (s *EventsService) AddEvent(newEvent dto.AddEvent) bool {
 	e, err := domain.NewEventRegister(
 		newEvent.IdempotencyId,
 		newEvent.Date,
@@ -178,21 +178,21 @@ func (s *EventsService) AddEvent(newEvent dto.AddEvent) (*domain.EventRegister, 
 		s.settings.GetPaymentOptions())
 
 	if err != nil {
-		return nil, err
+		return false
 	}
 
 	if !s.data.AddEvent(e) {
 		log.Print("ERROR: Failed to add event.")
-		return nil, errors.New("Failed to add event")
+		return false
 	}
 
-	return e, nil
+	return true
 }
 
-func (s *EventsService) UpdateEvent(newEvent dto.AddEvent) error {
+func (s *EventsService) UpdateEvent(newEvent *dto.AddEvent) bool {
 	e := s.GetEvent(newEvent.IdempotencyId)
 	if e == nil {
-		return errors.New("Event not found")
+		return false
 	}
 
 	e.Date = newEvent.Date
@@ -206,10 +206,8 @@ func (s *EventsService) UpdateEvent(newEvent dto.AddEvent) error {
 			e.BlockEntries()
 		}
 	}
-	gbnext
-	// TODO: Persist.
 
-	return nil
+	return s.data.UpdateEvent(e)
 }
 
 func (s *EventsService) AddRegisterEntry(newEntry dto.AddRegisterEntry) error {

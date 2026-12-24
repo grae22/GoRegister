@@ -71,14 +71,16 @@ func handleAddEvent(
 		AreNewEntriesAllowed: r.FormValue("allowNewEntries") == "allowed",
 	}
 
+	var result bool
+
 	if !isUpdate {
-		_, err = api.events.AddEvent(e)
+		result = api.events.AddEvent(e)
 	} else {
-		err = api.events.UpdateEvent(e)
+		result = api.events.UpdateEvent(&e)
 	}
 
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+	if !result {
+		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
 
