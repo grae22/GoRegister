@@ -22,7 +22,7 @@ func CreateGoogleSheetService(
 	ctx context.Context,
 	spreadhsheetId string) (*GoogleSheetService, error) {
 
-	svc, err := sheets.NewService(ctx, option.WithCredentialsFile("key.json"))
+	svc, err := sheets.NewService(ctx, option.WithScopes(sheets.SpreadsheetsScope))
 	if err != nil {
 		log.Fatalf("Unable to retrieve Sheets client: %v", err)
 		return nil, err
@@ -59,7 +59,7 @@ func (s *GoogleSheetService) GetAllEvents() ([]*domain.EventRegister, bool) {
 	for _, row := range resp.Values {
 		date, err := time.Parse("2006-01-02", row[RegisterDate].(string))
 		if err != nil {
-			date = time.Date(2050, 1, 1, 0, 0, 0, 0, nil)
+			date = time.Date(2050, 1, 1, 0, 0, 0, 0, time.Now().Location())
 		}
 
 		paymentOptions := map[string]domain.PaymentOption{}
@@ -320,3 +320,7 @@ func (s *GoogleSheetService) AddRegisterEntry(
 
 	return true
 }
+
+// PAYMENTS -------------------------------------------------------------------
+
+//gblast
