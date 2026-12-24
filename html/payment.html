@@ -6,11 +6,18 @@
     <label>Username</label>
     <input type="text" name="username" readonly value="{{.Username}}"><br />
     <label>Date</label>
-    <input type="date" name="date" required><br />
+    <input type="date" id="date" name="date" required><br />
     <label>Reference</label>
     <input type="text" name="reference" required><br />
     <label>Amount</label>
     <input type="text" name="amount" required><br />
     <button type="submit">Submit</button>
+    <button onclick="history.back()">Cancel</button>
 </form>
+<script>
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('date').value =
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+</script>
 {{end}}

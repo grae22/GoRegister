@@ -4,7 +4,7 @@
     <input type="hidden" value="{{.IdempotencyId}}" name="idempotencyId">
     <input type="hidden" value="{{.IsUpdate}}" name="isUpdate">
     <label>Date<span style="color:red;">*</span></label>
-    <input type="date" name="date" value="{{.Date}}" required><br />
+    <input type="date" id="date" name="date" value="{{.Date}}" required><br />
     <label>Title<span style="color:red;">*</span></label>
     <input type="text" name="title" value="{{.Title}}" required><br />
     <label>Organiser<span style="color:red;">*</span></label>
@@ -18,4 +18,10 @@
     <button type="submit">Submit</button>
     <button onclick="history.back()">Cancel</button>
 </form>
+<script>
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const e = document.getElementById('date')
+  if (e.value === "") e.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+</script>
 {{end}}
