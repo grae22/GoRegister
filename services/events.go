@@ -237,7 +237,12 @@ func (s *EventsService) AddRegisterEntry(newEntry dto.AddRegisterEntry) error {
 		return err
 	}
 
-	// TODO: Persist.
+	ok := s.data.AddRegisterEntry(
+		newEntry.EventId,
+		ne)
+	if !ok {
+		return errors.New("DAL failed to add register entry")
+	}
 
-	return e.AddEntry(ne)
+	return nil
 }
