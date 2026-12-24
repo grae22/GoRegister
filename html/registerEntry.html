@@ -39,6 +39,7 @@
         btn.disabled = !conditions.checked
     });
 
+    // Decr/incr entrant counts.
     {{range .PaymentOptions}}
         dec = document.getElementById('dec-{{.Id}}');
         dec.addEventListener('click', (e) => {

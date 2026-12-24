@@ -11,43 +11,38 @@ func NewSettingsService() *SettingsService {
 
 func (s *SettingsService) GetPaymentOptions() map[string]domain.PaymentOption {
 	staff := domain.PaymentOption{
-		Id:                          "staff",
-		Name:                        "(Free) Staff",
-		ValueInC:                    0,
-		DisplayValueInR:             "R0",
-		IsEnabledForNewTransactions: true,
+		Id:              "staff",
+		Name:            "(Free) Staff",
+		ValueInC:        0,
+		DisplayValueInR: "R0",
 	}
 
 	rhino := domain.PaymentOption{
-		Id:                          "rhino",
-		Name:                        "(Free) Rhino card",
-		ValueInC:                    0,
-		DisplayValueInR:             "R0",
-		IsEnabledForNewTransactions: true,
+		Id:              "rhino",
+		Name:            "(Free) Rhino card",
+		ValueInC:        0,
+		DisplayValueInR: "R0",
 	}
 
 	youngChild := domain.PaymentOption{
-		Id:                          "child<3",
-		Name:                        "(Free) Child <3yrs",
-		ValueInC:                    0,
-		DisplayValueInR:             "R0",
-		IsEnabledForNewTransactions: true,
+		Id:              "child<3",
+		Name:            "(Free) Child <3yrs",
+		ValueInC:        0,
+		DisplayValueInR: "R0",
 	}
 
 	child := domain.PaymentOption{
-		Id:                          "child",
-		Name:                        "(Cash) Child >3yrs",
-		ValueInC:                    4000,
-		DisplayValueInR:             "R40",
-		IsEnabledForNewTransactions: true,
+		Id:              "child",
+		Name:            "(Cash) Child >3yrs",
+		ValueInC:        4000,
+		DisplayValueInR: "R40",
 	}
 
 	adult := domain.PaymentOption{
-		Id:                          "adult",
-		Name:                        "(Cash) Adult",
-		ValueInC:                    8000,
-		DisplayValueInR:             "R80",
-		IsEnabledForNewTransactions: true,
+		Id:              "adult",
+		Name:            "(Cash) Adult",
+		ValueInC:        8000,
+		DisplayValueInR: "R80",
 	}
 
 	return map[string]domain.PaymentOption{

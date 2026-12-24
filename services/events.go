@@ -4,117 +4,130 @@ import (
 	"errors"
 	"goregister/domain"
 	"goregister/dto"
+	"log"
 	"time"
-
-	"github.com/google/uuid"
 )
 
 type EventsService struct {
 	settings *SettingsService
-	events   []*domain.EventRegister
+	data     DataService
 }
 
-func NewEventsService(settings *SettingsService) (*EventsService, error) {
+func NewEventsService(
+	settings *SettingsService,
+	data DataService,
+) (*EventsService, error) {
 	if settings == nil {
 		return nil, errors.New("Nil settings service")
 	}
 
-	date1, _ := time.Parse("2006-01-02", "2026-10-11")
-	date2, _ := time.Parse("2006-01-02", "2026-11-13")
+	if data == nil {
+		return nil, errors.New("Nil data service")
+	}
+	/*
+		date1, _ := time.Parse("2006-01-02", "2026-10-11")
+		date2, _ := time.Parse("2006-01-02", "2026-11-13")
 
-	r1, _ := domain.NewEventRegister(
-		uuid.New().String(),
-		date1,
-		"The Gutter",
-		"neilw",
-		settings.GetPaymentOptions())
+		r1, _ := domain.NewEventRegister(
+			uuid.New().String(),
+			date1,
+			"The Gutter",
+			"neilw",
+			settings.GetPaymentOptions())
 
-	r2, _ := domain.NewEventRegister(
-		uuid.New().String(),
-		date2,
-		"Rumdoodle",
-		"graemeb",
-		settings.GetPaymentOptions())
+		r2, _ := domain.NewEventRegister(
+			uuid.New().String(),
+			date2,
+			"Rumdoodle",
+			"graemeb",
+			settings.GetPaymentOptions())
 
-	e, _ := domain.NewEventRegisterEntry(
-		uuid.NewString(),
-		"Brad Inggs",
-		"+27824659740",
-		"",
-		map[string]int{
-			"adult": 1,
-		},
-		false,
-		false,
-		true,
-		date1)
-	r2.AddEntry(e)
+		e, _ := domain.NewEventRegisterEntry(
+			uuid.NewString(),
+			"Brad Inggs",
+			"+27824659740",
+			"",
+			map[string]int{
+				"adult": 1,
+			},
+			false,
+			false,
+			true,
+			date1)
+		r2.AddEntry(e)
 
-	e, _ = domain.NewEventRegisterEntry(
-		uuid.NewString(),
-		"Warwick Hastie",
-		"+27761983282",
-		"G567241",
-		map[string]int{
-			"rhino": 1,
-		},
-		false,
-		false,
-		true,
-		date1)
-	r2.AddEntry(e)
+		e, _ = domain.NewEventRegisterEntry(
+			uuid.NewString(),
+			"Warwick Hastie",
+			"+27761983282",
+			"G567241",
+			map[string]int{
+				"rhino": 1,
+			},
+			false,
+			false,
+			true,
+			date1)
+		r2.AddEntry(e)
 
-	e, _ = domain.NewEventRegisterEntry(
-		uuid.NewString(),
-		"Rory Nielson",
-		"+27827874152",
-		"",
-		map[string]int{
-			"adult": 2,
-			"child": 1,
-		},
-		false,
-		false,
-		true,
-		date1)
-	r2.AddEntry(e)
+		e, _ = domain.NewEventRegisterEntry(
+			uuid.NewString(),
+			"Rory Nielson",
+			"+27827874152",
+			"",
+			map[string]int{
+				"adult": 2,
+				"child": 1,
+			},
+			false,
+			false,
+			true,
+			date1)
+		r2.AddEntry(e)
 
-	e, _ = domain.NewEventRegisterEntry(
-		uuid.NewString(),
-		"Graeme Bruschi",
-		"+27723955929",
-		"G556769",
-		map[string]int{
-			"rhino": 1,
-		},
-		false,
-		false,
-		true,
-		date1)
-	r2.AddEntry(e)
+		e, _ = domain.NewEventRegisterEntry(
+			uuid.NewString(),
+			"Graeme Bruschi",
+			"+27723955929",
+			"G556769",
+			map[string]int{
+				"rhino": 1,
+			},
+			false,
+			false,
+			true,
+			date1)
+		r2.AddEntry(e)
 
-	e, _ = domain.NewEventRegisterEntry(
-		uuid.NewString(),
-		"Donovan",
-		"+27721234567",
-		"",
-		map[string]int{
-			"adult": 2,
-		},
-		true,
-		false,
-		true,
-		date1)
-	r2.AddEntry(e)
+		e, _ = domain.NewEventRegisterEntry(
+			uuid.NewString(),
+			"Donovan",
+			"+27721234567",
+			"",
+			map[string]int{
+				"adult": 2,
+			},
+			true,
+			false,
+			true,
+			date1)
+		r2.AddEntry(e)
+	*/
 
 	return &EventsService{
-			events: []*domain.EventRegister{r1, r2},
+			settings: settings,
+			data:     data,
 		},
 		nil
 }
 
 func (s *EventsService) GetEvents() []*domain.EventRegister {
-	return s.events
+	events, ok := s.data.GetAllEvents()
+	if !ok {
+		log.Print("ERROR: Failed to retrieve all events.")
+		return []*domain.EventRegister{}
+	}
+	return events
 }
 
 func (s *EventsService) GetEventsForDateRange(
@@ -123,7 +136,13 @@ func (s *EventsService) GetEventsForDateRange(
 ) []*domain.EventRegister {
 	events := []*domain.EventRegister{}
 
-	for _, e := range s.events {
+	allEvents, ok := s.data.GetAllEvents()
+	if !ok {
+		log.Print("ERROR: Failed to retrieve all events.")
+		return []*domain.EventRegister{}
+	}
+
+	for _, e := range allEvents {
 		if e.Date.Before(start) || e.Date.After(end) {
 			continue
 		}
@@ -135,7 +154,13 @@ func (s *EventsService) GetEventsForDateRange(
 }
 
 func (s *EventsService) GetEvent(id string) *domain.EventRegister {
-	for _, e := range s.GetEvents() {
+	allEvents, ok := s.data.GetAllEvents()
+	if !ok {
+		log.Print("ERROR: Failed to retrieve all events.")
+		return nil
+	}
+
+	for _, e := range allEvents {
 		if e.IdempotencyId == id {
 			return e
 		}
@@ -145,12 +170,6 @@ func (s *EventsService) GetEvent(id string) *domain.EventRegister {
 }
 
 func (s *EventsService) AddEvent(newEvent dto.AddEvent) (*domain.EventRegister, error) {
-	for _, e := range s.GetEvents() {
-		if e.IdempotencyId == newEvent.IdempotencyId {
-			return e, nil
-		}
-	}
-
 	e, err := domain.NewEventRegister(
 		newEvent.IdempotencyId,
 		newEvent.Date,
@@ -162,9 +181,10 @@ func (s *EventsService) AddEvent(newEvent dto.AddEvent) (*domain.EventRegister, 
 		return nil, err
 	}
 
-	s.events = append(s.events, e)
-
-	// TODO: Persist.
+	if !s.data.AddEvent(e) {
+		log.Print("ERROR: Failed to add event.")
+		return nil, errors.New("Failed to add event")
+	}
 
 	return e, nil
 }
@@ -186,7 +206,7 @@ func (s *EventsService) UpdateEvent(newEvent dto.AddEvent) error {
 			e.BlockEntries()
 		}
 	}
-
+	gbnext
 	// TODO: Persist.
 
 	return nil

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"goregister/services"
 	"goregister/web"
 	"goregister/webapi"
@@ -12,7 +13,17 @@ import (
 func main() {
 	settingsService := services.NewSettingsService()
 
-	eventsService, err := services.NewEventsService(settingsService)
+	googleSheetService, err := services.CreateGoogleSheetService(
+		context.Background(),
+		"18D1Hnp0L-FqjgnMaaR_SfXWrWn8aXnZsz9taaMv2Bh0")
+	if err != nil {
+		log.Fatalf("Failed to create google sheets service: %v", err)
+		return
+	}
+
+	eventsService, err := services.NewEventsService(
+		settingsService,
+		googleSheetService)
 	if err != nil {
 		log.Fatalf("Failed to create events service: %v", err)
 		return
